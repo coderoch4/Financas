@@ -21,7 +21,7 @@ const today = () => new Date().toLocaleDateString("sv-SE");
 const inp = "w-full rounded-xl border border-slate-200 bg-surface px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-accent-500 focus:outline-2 focus:outline-accent-200";
 const btn = "rounded-xl bg-accent-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-accent-700 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500";
 const card = "rounded-2xl border border-slate-100 bg-surface p-4 shadow-sm";
-const CAT_ICON: Record<string, string> = { "Moradia": "🏠", "Contas da casa": "💡", "Internet e telefone": "📶", "Mercado": "🛒", "Restaurantes e delivery": "🍔", "Uber / 99": "🚗", "Transporte público": "🚌", "Combustível": "⛽", "Carro": "🔧", "Saúde": "🩺", "Farmácia": "💊", "Educação": "🎓", "Lazer": "🎬", "Hobby": "🎨", "Viagens": "✈️", "Assinaturas": "📺", "Vestuário": "👕", "Beleza e cuidados": "💈", "Pets": "🐾", "Presentes e doações": "🎁", "Impostos e taxas": "🧾", "Investimentos": "📈", "Dívidas e parcelas": "💳", "Academia": "⚡", "Outros": "📦" };
+const CAT_ICON: Record<string, string> = {  "Academia": "⚡", "Moradia": "🏠", "Contas da casa": "💡", "Internet e telefone": "📶", "Mercado": "🛒", "Restaurantes e delivery": "🍔", "Uber / 99": "🚗", "Transporte público": "🚌", "Combustível": "⛽", "Carro": "🔧", "Saúde": "🩺", "Farmácia": "💊", "Educação": "🎓", "Lazer": "🎬", "Hobby": "🎨", "Viagens": "✈️", "Assinaturas": "📺", "Vestuário": "👕", "Beleza e cuidados": "💈", "Pets": "🐾", "Presentes e doações": "🎁", "Impostos e taxas": "🧾", "Investimentos": "📈", "Dívidas e parcelas": "💳", "Outros": "📦" };
 const BANK_COLOR: Record<string, string> = { "Nubank": "#8A05BE", "Itaú": "#EC7000", "Bradesco": "#CC092F", "Banco do Brasil": "#F9D400", "Caixa": "#0070AF", "Santander": "#EC0000", "Inter": "#FF7A00", "C6 Bank": "#242424", "BTG Pactual": "#001E62", "PicPay": "#11C76F", "Mercado Pago": "#00B1EA", "XP": "#111111", "Sicoob": "#003641", "Banrisul": "#0A5CA8", "Neon": "#00A5B5", "Dinheiro (espécie)": "#16A34A", "Vale (VR/VA)": "#F59E0B" };
 const catIcon = (n: string) => CAT_ICON[n] ?? "🏷️";
 function BankLogo({ name }: { name: string }) {
@@ -33,6 +33,18 @@ const addM = (ym: string, k: number) => { const [y, m] = ym.split("-").map(Numbe
 const diffM = (a: string, b: string) => { const [y1, m1] = a.split("-").map(Number); const [y2, m2] = b.split("-").map(Number); return (y1 - y2) * 12 + (m1 - m2); };
 const day = (ym: string, d: number) => { const [y, m] = ym.split("-").map(Number); return `${ym}-${pad(Math.min(d, new Date(y, m, 0).getDate()))}`; };
 const dmy = (iso: string) => iso.split("-").reverse().join("/");
+
+function Logo({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 120 120" className={className} role="img" aria-label="Minhas finanças">
+      <rect width="120" height="120" rx="28" fill="#0f857a" />
+      <rect x="24" y="40" width="72" height="50" rx="10" fill="none" stroke="#fff" strokeWidth="5" />
+      <path d="M32 40 L82 26" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+      <rect x="76" y="56" width="30" height="18" rx="9" fill="#9dd5c9" />
+      <circle cx="88" cy="65" r="3.5" fill="#0a544e" />
+    </svg>
+  );
+}
 
 function ThemeToggle({ onDark = false }: { onDark?: boolean }) {
   const [dark, setDark] = useState(false);
@@ -77,7 +89,7 @@ function Auth() {
       <div className="absolute right-4 top-4"><ThemeToggle onDark /></div>
       <div className="w-full max-w-sm">
         <div className="mb-6 text-center text-white">
-          <span className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 text-xl font-bold">R$</span>
+          <Logo className="mx-auto mb-3 h-16 w-16 rounded-2xl shadow-lg ring-2 ring-white/40" />
           <h1 className="text-2xl font-bold">Minhas finanças</h1>
           <p className="text-sm text-accent-200">Entre com seu usuário e senha</p>
         </div>
@@ -195,7 +207,7 @@ function App({ session }: { session: Session }) {
     <div className="min-h-screen bg-slate-50 pb-28 text-slate-900 md:pb-0">
       <header className="sticky top-0 z-10 border-b border-slate-200 bg-surface/80 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
-          <h1 className="flex items-center gap-2 text-lg font-bold"><span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-accent-600 to-accent-500 text-xs text-white">R$</span><span className="hidden sm:inline">Minhas finanças</span></h1>
+          <h1 className="flex items-center gap-2 text-lg font-bold"><Logo className="h-8 w-8 shrink-0" /><span className="hidden sm:inline">Minhas finanças</span></h1>
           <nav className="ml-6 hidden gap-1 rounded-2xl bg-slate-100 p-1 md:flex">
             {tabs.map(([k, l, Icon]) => (
               <button key={k} onClick={() => setTab(k)} className={`flex items-center gap-2 rounded-xl px-3.5 py-1.5 text-sm font-medium transition ${tab === k ? "bg-surface text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900"}`}><Icon size={16} className={tab === k ? "text-accent-600" : ""} />{l}</button>
